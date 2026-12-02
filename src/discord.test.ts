@@ -70,7 +70,7 @@ describe('Discord', () => {
           { type: 'user', roleId: '2' },
         ],
       }),
-    } as Linking
+    } as unknown as Linking
     const member1 = {
       id: 'a',
       user: { tag: 'A' },
@@ -104,7 +104,7 @@ describe('Discord', () => {
           roles: [{ type: 'admin', roleId: '1' }],
         },
       ],
-    } as Linking
+    } as unknown as Linking
     const memberWithoutRole = {
       id: 'a',
       user: { tag: 'A' },
@@ -155,7 +155,7 @@ describe('Discord', () => {
           roles: [{ type: 'admin', roleId: '1' }],
         },
       ],
-    } as Linking
+    } as unknown as Linking
     const member = {
       id: 'a',
       user: { tag: 'A' },
@@ -184,7 +184,7 @@ describe('Discord', () => {
           roles: [{ type: 'admin', roleId: '1' }],
         },
       ],
-    } as Linking
+    } as unknown as Linking
     const member = {
       id: 'a',
       user: { tag: 'A' },
