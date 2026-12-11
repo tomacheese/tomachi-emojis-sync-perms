@@ -34,7 +34,7 @@
     "js-yaml": "5.5.1"
   },
   "devDependencies": {
-    "@book000/eslint-config": "1.18.13",
+    "@book000/eslint-config": "1.18.14",
     "@types/jest": "30.0.0",
     "@types/js-yaml": "4.0.9",
     "@types/node": "26.6.11",
