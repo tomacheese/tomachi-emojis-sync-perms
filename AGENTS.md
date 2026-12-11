@@ -16,9 +16,9 @@ Tomachi Emojis 用の Discord ロール同期ボット。ソースサーバー�
 
 ```bash
 pnpm install   # 依存関係のインストール
-pnpm start     # 実行 (tsx)
-pnpm dev       # ファイル変更を監視して実行
-pnpm compile   # tsc でビルド
+pnpm start     # ビルド済みの出力を実行 (node dist/main.js。事前に pnpm build が必要)
+pnpm dev       # ファイル変更を監視して実行 (tsx watch)
+pnpm build     # tsc でビルド
 pnpm test      # Jest
 pnpm lint      # Prettier / ESLint / tsc
 pnpm fix       # Prettier / ESLint の自動修正
@@ -30,6 +30,8 @@ pnpm fix       # Prettier / ESLint の自動修正
 - `src/config.ts`: `data/config.json` の設定 (`discord.token`) と検証 (`validates()`)。
 - `src/discord.ts`: Discord クライアントと同期ロジック (`getSourceUserRoles` / `applyRole` / `sync`)。
 - `src/linking.ts`: `data/linking.yml` の読み込みと検証。パスは環境変数 `LINKING_PATH` で変更できる (デフォルト: `data/linking.yml`)。
+- `Dockerfile`: マルチステージ (prod-deps / builder / runner)。builder で `tsc` によりビルドし、runner には本番用 `node_modules` と `dist` だけを含める (pnpm / tsx / typescript / `src` は含めない)。
+- `entrypoint.sh`: `node dist/main.js` を直接実行し、終了したら 5 秒待って再起動するループを維持する (`pnpm start` は使わない)。
 - テストは `src/*.test.ts` に置く。
 
 ## 規約と不変条件
@@ -40,4 +42,7 @@ pnpm fix       # Prettier / ESLint の自動修正
 - ログ / エラーメッセージは英語で、既存の絵文字プレフィックス形式 (例: `❌ ...`, `🔄 ...`) に揃える。
 - `skipLibCheck` など型チェックを回避する設定は導入しない。
 - Discord トークン (`data/config.json`) をコミットしない。ログにも出力しない。
+- Docker の runner ステージに devDependencies / tsx / typescript / `src` を含めない。`entrypoint.sh` は pnpm を介さず `node dist/main.js` を直接実行し、再起動ループを維持する。
+- pnpm のバージョンは `package.json` の `packageManager`、`Dockerfile` の pnpm イメージタグ、`.devcontainer/devcontainer.json` の 3 か所で一致させる (`src/pnpm-version.test.ts` が検証する)。
+- 実行時に import するパッケージは `devDependencies` ではなく `dependencies` に入れる。
 - Renovate が作成した PR には追加コミットしない。

@@ -67,7 +67,10 @@ destGuilds:
 ## 使用方法
 
 ```bash
-# 実行
+# ビルド
+pnpm build
+
+# 実行 (ビルド済みの dist/main.js を node で実行)
 pnpm start
 
 # 開発モード（ファイル変更を監視）
@@ -76,7 +79,7 @@ pnpm dev
 
 ## Docker での実行
 
-イメージ内の作業ディレクトリは `/app` で、`data/config.json` は `/app/data/config.json` から読み込まれます。`data/linking.yml` は環境変数 `LINKING_PATH` (イメージ内の既定値: `/data/linking.yml`) のパスから読み込まれます。
+イメージは `tsc` でビルドした JavaScript を `node` で実行します。実行用のイメージには本番用の依存関係とビルド成果物 (`dist`) のみが含まれます。イメージ内の作業ディレクトリは `/app` で、`data/config.json` は `/app/data/config.json` から読み込まれます。`data/linking.yml` は環境変数 `LINKING_PATH` (イメージ内の既定値: `/data/linking.yml`) のパスから読み込まれます。
 
 1. `data/config.json` と `data/linking.yml` を作成します
 2. `compose.yaml` でボリュームマッピングを設定します
