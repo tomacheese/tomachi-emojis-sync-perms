@@ -37,7 +37,7 @@
     "@book000/eslint-config": "1.18.15",
     "@types/jest": "30.0.0",
     "@types/js-yaml": "4.0.9",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "eslint": "10.16.0",
     "jest": "30.5.2",
     "jest-expect-message": "1.1.3",
